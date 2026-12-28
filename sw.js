@@ -1,5 +1,5 @@
 const home=self.registration.scope;
-const version='review-330-v4';
+const version='review-330-v5';
 const cacheName=version+'-'+home;
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const fresh=await fetch(new URL('index.html?v='+version,home),{cache:'no-store'});
@@ -12,6 +12,7 @@ self.addEventListener('activate',event=>event.waitUntil((async()=>{
  await caches.delete('review-offline-v1-'+home);
  await caches.delete('review-330-v2-'+home);
  await caches.delete('review-330-v3-'+home);
+ await caches.delete('review-330-v4-'+home);
 })()));
 self.addEventListener('fetch',event=>{
  const url=event.request.url.split(/[?#]/)[0];
